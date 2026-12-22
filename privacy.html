@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy: Mauna</title>
+  <meta name="description" content="Mauna collects no data. Every rule, count, and setting stays on your phone." />
+  <link rel="canonical" href="https://rudreshnarwal.github.io/mauna/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -13,7 +15,7 @@
     <nav class="nav" aria-label="Primary">
       <a href="index.html" class="brand">
         <img src="favicon.svg" alt="Mauna logo mark" width="24" height="24" />
-        <span class="title-4">Mauna</span>
+        <span class="title-4" data-brand-name>Mauna</span>
       </a>
       <a href="index.html" class="nav-link title-4">Home</a>
     </nav>
@@ -21,27 +23,45 @@
 
   <main id="main" class="container prose">
     <span class="badge badge-sage caption-3">Data Not Collected</span>
-    <h1 class="heading-2" style="margin-top:16px;margin-bottom:24px;">Privacy policy</h1>
-    <p class="body-3">Effective December 20, 2026.</p>
+    <h1 class="heading-2 prose-title">Privacy policy</h1>
+    <p class="body-3">Effective December 22, 2026.</p>
 
     <h2 class="heading-5">Zero data leaves your phone</h2>
     <p class="body-3">Mauna has no backend servers, no user accounts, no advertising identifiers, and no third party analytics SDKs. Every blocking rule, schedule, attempt count, and setting stays inside your device App Group container.</p>
 
     <h2 class="heading-5">Screen Time APIs</h2>
-    <p class="body-3">Mauna uses Apple FamilyControls, ManagedSettings, and DeviceActivity with individual authorization. App names and usage durations remain sandboxed inside Apple frameworks and are never read by or transmitted to us.</p>
+    <p class="body-3">On iPhone, Mauna uses Apple FamilyControls, ManagedSettings, and DeviceActivity with individual authorization. App names and usage durations remain sandboxed inside Apple frameworks and are never read by or transmitted to us.</p>
+
+    <h2 class="heading-5">Android</h2>
+    <p class="body-3">On Android, Mauna uses Usage Access to see which app is in front so it can show your shield and count your daily limits, and "Display over other apps" to draw that shield. Its home screen launcher (CATEGORY_HOME) runs entirely on your phone. This information is read on your phone and never leaves it. Uninstalling Mauna erases all of its data. Mauna has no account, so there is nothing to delete on our side.</p>
+
+    <h2 class="heading-5">Monk Tag</h2>
+    <p class="body-3">When you scan a Monk Tag, the camera reads the QR code on your phone and no image is saved. NFC stickers are read locally in the same way. The tag only unlocks the rule it was paired with.</p>
+
+    <h2 class="heading-5">Earn It</h2>
+    <p class="body-3">Step counts for a walking unlock are read live from the phone's motion sensor and are not stored. Any intention you type before opening an app stays on the phone.</p>
+
+    <h2 class="heading-5">Weekly Focus Receipt</h2>
+    <p class="body-3">Your receipt is drawn on the phone from counts Mauna keeps locally. It leaves the phone only if you choose to share the image yourself.</p>
 
     <h2 class="heading-5">Purchases</h2>
-    <p class="body-3">In app purchases and subscriptions are processed directly by Apple StoreKit 2 or Google Play Billing. We do not receive your payment details or personal identity.</p>
+    <p class="body-3">In app purchases and subscriptions are processed directly by Apple StoreKit 2 or Google Play under Google's Privacy Policy. Google's billing library may send transaction diagnostics to Google. Mauna itself never sends any data off your phone, and we do not receive your payment details or personal identity.</p>
+
+    <h2 class="heading-5">This website</h2>
+    <p class="body-3">This site sets no cookies and runs no analytics. Fonts are served from this site, not a third party. The early access form only checks the email format in your browser and sends nothing.</p>
+
+    <h2 class="heading-5">Temporary address</h2>
+    <p class="body-3">This policy is currently hosted at https://rudreshnarwal.github.io/mauna/privacy.html while the standalone web address is being prepared.</p>
 
     <h2 class="heading-5">Contact</h2>
-    <p class="body-3">Questions about privacy can be sent to support at maunaphone.app.</p>
+    <p class="body-3">Questions about privacy can be opened as an issue at <a href="https://github.com/RudreshNarwal/mauna/issues">github.com/RudreshNarwal/mauna/issues</a>.</p>
 
-    <p style="margin-top:32px;"><a href="index.html" class="btn btn-ghost button-sm">Back to Mauna</a></p>
+    <p class="prose-back"><a href="index.html" class="btn btn-ghost button-sm">Back to Mauna</a></p>
   </main>
 
   <footer class="footer">
     <div class="container footer-row">
-      <span class="caption-2 muted">Mauna · maunaphone.app</span>
+      <span class="caption-2 muted" data-brand-name>Mauna</span>
       <div class="footer-links caption-2 muted">
         <a href="privacy.html" aria-current="page">Privacy policy</a>
         <a href="terms.html">Terms of use</a>

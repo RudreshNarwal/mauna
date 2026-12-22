@@ -4,24 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mauna: Quiet app blocker with zero tracking</title>
-  <meta name="description" content="Block distracting apps, count every reach, and keep your phone quiet. Built with native Screen Time APIs and zero servers. Data Not Collected." />
+  <meta name="description" content="Block distracting apps, count every reach, and keep your phone quiet. Built on native Screen Time with zero servers. Data Not Collected." />
   <meta property="og:title" content="Mauna: The quiet phone. Nothing leaves it." />
-  <meta property="og:description" content="Privacy first app blocker for iOS and upcoming minimalist launcher for Android." />
+  <meta property="og:description" content="Privacy first app blocker for iPhone, with a minimalist launcher for Android next." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/04-today-active.png" />
+  <meta property="og:url" content="https://rudreshnarwal.github.io/mauna/" />
+  <meta property="og:image" content="https://rudreshnarwal.github.io/mauna/assets/04-today-active.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://rudreshnarwal.github.io/mauna/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="assets/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Does Mauna upload my screen time data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Mauna has zero backend servers, zero accounts, and zero analytics SDKs. Apple enforces blocking directly on your device." } },
-      { "@type": "Question", "name": "What does Mauna include for free?", "acceptedAnswer": { "@type": "Answer", "text": "Unlimited manual blocks, the Counting Shield, one recurring schedule, and five text launcher widget apps." } },
-      { "@type": "Question", "name": "How much does Mauna Pro cost?", "acceptedAnswer": { "@type": "Answer", "text": "In the US: $1.99 per week, $19.99 per year with a 14 day free trial, or $49.99 once for lifetime access. In India: ₹79 per week, ₹799 per year, or ₹1,999 lifetime." } },
-      { "@type": "Question", "name": "Can I unlock apps during strict mode?", "acceptedAnswer": { "@type": "Answer", "text": "No. When strict mode is active during a timed block, schedule, or 30 day detox, early unblock and the toggle stay locked until the rule finishes." } },
-      { "@type": "Question", "name": "What happens during the 30 day detox?", "acceptedAnswer": { "@type": "Answer", "text": "Apple temporarily disables app deletion on your phone until the detox finishes. An emergency stop requires typing a phrase and waiting 24 hours." } },
-      { "@type": "Question", "name": "Is Mauna available on Android?", "acceptedAnswer": { "@type": "Answer", "text": "iOS launches first. A native Kotlin minimalist launcher and app blocker for Google Play follows with identical privacy commitments." } }
+      { "@type": "Question", "name": "Does Mauna upload my screen time or app history?", "acceptedAnswer": { "@type": "Answer", "text": "No. Mauna has zero backend servers, zero accounts, and zero third party analytics SDKs. Purchases use Apple and Google billing directly." } },
+      { "@type": "Question", "name": "What is included on the free plan?", "acceptedAnswer": { "@type": "Answer", "text": "Unlimited manual blocking, the Counting Shield, one recurring schedule, and five text widget launcher apps." } },
+      { "@type": "Question", "name": "Can I turn off strict mode mid block?", "acceptedAnswer": { "@type": "Answer", "text": "No. When strict mode is enabled and a timed block, schedule, or detox is active, the toggle stays locked until the rule finishes." } },
+      { "@type": "Question", "name": "How does the 30 day detox uninstall lock work?", "acceptedAnswer": { "@type": "Answer", "text": "Apple's Screen Time setting blocks deleting apps during your detox. Stopping early requires typing a confirmation phrase and waiting 24 hours." } },
+      { "@type": "Question", "name": "What is a Monk Tag?", "acceptedAnswer": { "@type": "Answer", "text": "A QR card you print for free, or any NFC sticker. Lock apps with it, and only scanning the same tag unlocks them. Lose it and an emergency unlock asks for a typed phrase and a 24 hour wait." } },
+      { "@type": "Question", "name": "What is Earn It?", "acceptedAnswer": { "@type": "Answer", "text": "An optional pause before a blocked app opens: a breathing countdown, a typed intention, or a short walk counted on device." } },
+      { "@type": "Question", "name": "What does the name Mauna mean?", "acceptedAnswer": { "@type": "Answer", "text": "Mauna means a chosen vow of silence. The name reflects a calmer phone without streaks, nagging reminders, or social feeds." } },
+      { "@type": "Question", "name": "When is the Android minimalist launcher arriving?", "acceptedAnswer": { "@type": "Answer", "text": "iOS ships first. The Android app follows on Google Play as a minimalist home screen launcher with the same blocking, pricing, and zero tracking pledge." } }
     ]
   }
   </script>
@@ -33,11 +39,12 @@
     <nav class="nav" aria-label="Primary">
       <a href="#top" class="brand" aria-current="page">
         <img src="favicon.svg" alt="Mauna logo mark" width="24" height="24" />
-        <span class="title-4">Mauna</span>
+        <span class="title-4" data-brand-name>Mauna</span>
       </a>
       <div class="nav-links">
-        <a href="#features" class="nav-link title-4">Features</a>
-        <a href="#calculator" class="nav-link title-4">Calculator</a>
+        <a href="#how" class="nav-link title-4">How</a>
+        <a href="#mechanisms" class="nav-link title-4">Mechanisms</a>
+        <a href="#privacy" class="nav-link title-4">Privacy</a>
         <a href="#pricing" class="nav-link title-4">Pricing</a>
         <a href="#faq" class="nav-link title-4">FAQ</a>
       </div>
@@ -48,12 +55,13 @@
     </nav>
   </div>
 
-  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
-    <a href="#features" class="heading-4">Features</a>
-    <a href="#calculator" class="heading-4">Calculator</a>
+  <div id="mobile-menu" class="mobile-menu" inert>
+    <a href="#how" class="heading-4">How</a>
+    <a href="#mechanisms" class="heading-4">Mechanisms</a>
+    <a href="#privacy" class="heading-4">Privacy</a>
     <a href="#pricing" class="heading-4">Pricing</a>
     <a href="#faq" class="heading-4">FAQ</a>
-    <a href="#waitlist" class="btn btn-primary button-md" style="align-self:flex-start;">Join early access</a>
+    <a href="#waitlist" class="btn btn-primary button-md self-start">Join early access</a>
   </div>
 
   <main id="main">
@@ -68,34 +76,34 @@
           The quiet phone.<br />Nothing leaves it.
         </h1>
         <p class="body-3 hero-sub">
-          Mauna replaces mindless loops with a Counting Shield, text only home screen, and honest friction built directly on Apple Screen Time.
+          Mauna replaces mindless loops with a Counting Shield, a text only home screen, and honest friction. Built on Apple Screen Time for iPhone, with an Android launcher next.
         </p>
 
         <form id="waitlist" class="waitlist-form" novalidate>
           <div class="waitlist-row">
-            <label for="email-hero" class="skip-link">Email address</label>
+            <label for="email-hero" class="sr-only">Email address</label>
             <input id="email-hero" class="waitlist-input body-6" type="email" placeholder="you@example.com" autocomplete="email" required />
             <button type="submit" class="btn btn-primary button-md">Join early access</button>
           </div>
-          <p class="waitlist-msg caption-2 muted" aria-live="polite">No account required. No tracking. Unsubscribe anytime.</p>
+          <p class="waitlist-msg caption-2 muted" aria-live="polite">Early access opens on TestFlight first, then Google Play. Zero trackers.</p>
         </form>
 
         <div class="hero-visual">
           <div class="phone-frame">
-            <img src="assets/01-onboarding-demo.png" alt="Mauna onboarding screen with live Counting Shield animation preview" width="402" height="874" />
+            <img src="assets/01-onboarding-demo.png" alt="Mauna onboarding screen with a live Counting Shield preview" width="402" height="874" />
           </div>
           <div class="phone-frame phone-frame-center">
-            <img src="assets/04-today-active.png" alt="Mauna Today screen showing active focus ring, blocked reach counter, and scheduled hours" width="402" height="874" />
+            <img src="assets/04-today-active.png" alt="Mauna Today screen showing an active focus ring, blocked reach counter, and scheduled hours" width="402" height="874" />
           </div>
           <div class="phone-frame">
-            <img src="assets/05-rules-timeline.png" alt="Mauna Rules timeline displaying daily schedules, mindful delay, time limits, and 30 day detox" width="402" height="874" />
+            <img src="assets/06-home-launcher.png" alt="Mauna text launcher with a clock and five calm text rows" width="402" height="874" loading="lazy" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Problem to Solution / Benefits -->
-    <section id="features" class="section reveal">
+    <!-- How it works: Flow A -->
+    <section id="how" class="section">
       <div class="container">
         <div class="section-head">
           <span class="caption-3 sage">Why Mauna</span>
@@ -103,55 +111,64 @@
           <p class="body-3 muted">Native Screen Time blockers stop apps cleanly, while harsh subscription walls push users back to doomscrolling. Mauna stays calm, strict, and local.</p>
         </div>
 
-        <div class="grid-3">
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </div>
-            <h3 class="title-2">Counting Shield</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Every blocked open displays your exact count for the day so habit breaks itself without streaks or guilt.</p>
-          </article>
-
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
-            </div>
-            <h3 class="title-2">Quiet home screen</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Replace glossy icon grids with a calm text list widget on iOS and a native text launcher on Android.</p>
-          </article>
-
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3 class="title-2">Zero data collected</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Native StoreKit 2 billing with zero analytics SDKs and zero cloud accounts. Your usage never exits your phone.</p>
-          </article>
-
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg>
-            </div>
-            <h3 class="title-2">Strict lock and detox</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Keep strict mode locked while a block runs, or begin a 30 day detox with a 24 hour emergency cool off.</p>
-          </article>
-
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 12h4l3-6 4 12 2-6h3"/></svg>
-            </div>
-            <h3 class="title-2">Mindful pause window</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Wait 5 to 60 seconds, breathe intentionally, and pick a short 1, 5, 10, or 15 minute session before reopening.</p>
-          </article>
-
-          <article class="card">
-            <div class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 19h16M6 15l4-4 4 3 4-7"/></svg>
-            </div>
-            <h3 class="title-2">Daily usage limits</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Cap distracting apps per day and view Screen Time reports rendered strictly inside Apple ExtensionKit.</p>
-          </article>
-        </div>
+        <figure class="illus flow3" data-illustration aria-labelledby="flow-title">
+          <div class="illus-head">
+            <h3 id="flow-title" class="title-2">One reach, counted, then quiet.</h3>
+            <button class="replay caption-3" type="button" data-replay hidden>Replay</button>
+          </div>
+          <span class="sr-only" aria-live="polite" aria-atomic="true" data-motion-status></span>
+          <ol class="stages">
+            <li class="stage">
+              <div class="art"><svg class="glyph" viewBox="0 0 48 48" aria-hidden="true">
+                <g data-motion="enter" data-delay="120" data-duration="500">
+                  <rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 9h6"/>
+                  <circle class="terra" cx="24" cy="26" r="3"/><circle class="terra" cx="24" cy="26" r="7.5"/>
+                </g>
+              </svg></div>
+              <div class="words"><h4 class="heading-6">Reach</h4><p class="body-6 muted">Your thumb opens a blocked app out of habit.</p></div>
+            </li>
+            <li class="stage">
+              <svg class="connector" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M0 10H100"/>
+                <path d="M0 10H100" pathLength="1" data-motion="draw" data-delay="340" data-duration="360"/>
+              </svg>
+              <svg class="hflow" viewBox="0 0 64 20" aria-hidden="true">
+                <rect class="fill-terra" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M0 10H64" data-rotate="1" data-delay="1760" data-duration="2500"/>
+              </svg>
+              <svg class="vconnector" viewBox="0 0 20 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M10 0V24"/>
+                <path d="M10 0V24" pathLength="1" data-motion="draw" data-delay="340" data-duration="360"/>
+                <rect class="fill-terra" x="-3" y="-2" width="6" height="4" rx="2" data-motion="flow" data-path="M10 0V24" data-rotate="1" data-delay="1760" data-duration="2500"/>
+              </svg>
+              <div class="art"><svg class="glyph" viewBox="0 0 48 48" aria-hidden="true">
+                <g data-motion="enter" data-delay="540" data-duration="500">
+                  <path d="M24 5l14 5v11c0 10-6 17-14 21C16 38 10 31 10 21V10z"/>
+                  <text class="mono s13" x="24" y="29" text-anchor="middle">6</text>
+                </g>
+              </svg></div>
+              <div class="words"><h4 class="heading-6">Counting Shield</h4><p class="body-6 muted">Mauna shows today's count instead of the feed.</p></div>
+            </li>
+            <li class="stage">
+              <svg class="connector" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M0 10H100"/>
+                <path d="M0 10H100" pathLength="1" data-motion="draw" data-delay="760" data-duration="360"/>
+              </svg>
+              <svg class="hflow" viewBox="0 0 64 20" aria-hidden="true">
+                <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M0 10H64" data-rotate="1" data-delay="1760" data-duration="2500"/>
+              </svg>
+              <svg class="vconnector" viewBox="0 0 20 24" preserveAspectRatio="none" aria-hidden="true">
+                <path class="track" d="M10 0V24"/>
+                <path d="M10 0V24" pathLength="1" data-motion="draw" data-delay="760" data-duration="360"/>
+                <rect class="fill-sage" x="-3" y="-2" width="6" height="4" rx="2" data-motion="flow" data-path="M10 0V24" data-rotate="1" data-delay="1760" data-duration="2500"/>
+              </svg>
+              <div class="art"><svg class="glyph" viewBox="0 0 48 48" aria-hidden="true">
+                <path class="sage" d="M31.6 13.5A13 13 0 1 1 16.4 13.5" pathLength="1" data-motion="draw" data-delay="960" data-duration="500"/>
+                <circle class="fill-sage" cx="24" cy="11" r="2.9" data-motion="reveal" data-delay="1460" data-duration="300"/>
+              </svg></div>
+              <div class="words"><h4 class="heading-6">Stillness</h4><p class="body-6 muted">You put the phone down. The quiet holds until the block ends.</p></div>
+            </li>
+          </ol>
+        </figure>
       </div>
     </section>
 
@@ -176,30 +193,305 @@
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="section-tight reveal">
+    <!-- Mechanisms: Diagram B -->
+    <section id="mechanisms" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="caption-3 sage">How it works</span>
-          <h2 class="heading-3">Ready in under a minute.</h2>
+          <span class="caption-3 sage">Inside Mauna</span>
+          <h2 class="heading-2">Six quiet mechanisms. One phone.</h2>
         </div>
+
+        <figure class="illus mech" data-illustration aria-labelledby="mech-title">
+          <div class="illus-head">
+            <h3 id="mech-title" class="title-2">Six mechanisms</h3>
+            <button class="replay caption-3" type="button" data-replay hidden>Replay</button>
+          </div>
+          <span class="sr-only" aria-live="polite" aria-atomic="true" data-motion-status></span>
+          <div class="mech-grid">
+            <div class="mech-tabs" role="tablist" aria-label="Mauna mechanisms" hidden>
+              <button class="mech-tab" type="button" role="tab" id="tab-shield" aria-controls="panel-shield" aria-selected="true"><span class="title-4">Counting Shield</span><span class="caption-5 muted mech-tab-line">Every reach, counted</span></button>
+              <button class="mech-tab" type="button" role="tab" id="tab-tag" aria-controls="panel-tag" aria-selected="false" tabindex="-1"><span class="title-4">Monk Tag</span><span class="caption-5 muted mech-tab-line">A free physical lock</span></button>
+              <button class="mech-tab" type="button" role="tab" id="tab-launcher" aria-controls="panel-launcher" aria-selected="false" tabindex="-1"><span class="title-4">Text launcher</span><span class="caption-5 muted mech-tab-line">A calm home screen</span></button>
+              <button class="mech-tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1"><span class="title-4">Device vault</span><span class="caption-5 muted mech-tab-line">No server to send to</span></button>
+              <button class="mech-tab" type="button" role="tab" id="tab-earn" aria-controls="panel-earn" aria-selected="false" tabindex="-1"><span class="title-4">Earn It</span><span class="caption-5 muted mech-tab-line">Friction that stays fresh</span></button>
+              <button class="mech-tab" type="button" role="tab" id="tab-receipt" aria-controls="panel-receipt" aria-selected="false" tabindex="-1"><span class="title-4">Focus Receipt</span><span class="caption-5 muted mech-tab-line">Your week, owned</span></button>
+            </div>
+
+            <!-- Scene 1: Counting Shield (settles 3600ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-shield" aria-labelledby="tab-shield" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <path class="track" d="M24 122H128"/>
+                <text class="t-muted" x="24" y="108">Each reach</text>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="300" data-duration="350"/>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="650" data-duration="350"/>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="1000" data-duration="350"/>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="1350" data-duration="350"/>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="1700" data-duration="350"/>
+                <circle class="fill-terra" r="4" data-motion="signal" data-path="M24 122H128" data-delay="2050" data-duration="350"/>
+                <rect x="130" y="20" width="100" height="200" rx="18"/>
+                <rect class="dim" x="136" y="26" width="88" height="188" rx="12"/>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="ghost" data-delay="650" data-duration="350">1</text>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="ghost" data-delay="1000" data-duration="350">2</text>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="ghost" data-delay="1350" data-duration="350">3</text>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="ghost" data-delay="1700" data-duration="350">4</text>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="ghost" data-delay="2050" data-duration="350">5</text>
+                <text class="count" x="180" y="137" text-anchor="middle" data-motion="reveal" data-delay="2400" data-duration="300">6</text>
+                <path class="sage" d="M203.5 89.6A40 40 0 1 1 156.5 89.6" pathLength="1" data-motion="draw" data-delay="2400" data-duration="900"/>
+                <circle class="fill-sage" cx="180" cy="82" r="3.5" data-motion="reveal" data-delay="3300" data-duration="300"/>
+                <text class="t-muted s13" x="180" y="196" text-anchor="middle">reaches today</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Counting Shield</h4><span class="badge badge-sage caption-3">Free</span></div>
+                <p class="body-6 muted">Every blocked open shows your exact count for the day. No streaks, no guilt, just the number.</p>
+              </div>
+            </div>
+
+            <!-- Scene 2: Monk Tag (settles 2550ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-tag" aria-labelledby="tab-tag" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <g data-motion="enter" data-x="-28" data-y="0" data-delay="0" data-duration="700">
+                  <rect x="48" y="40" width="80" height="160" rx="16"/>
+                  <rect class="dim" x="54" y="46" width="68" height="148" rx="10"/>
+                  <rect x="74" y="116" width="28" height="22" rx="5"/>
+                  <path d="M80 116v-7a8 8 0 0 1 16 0v7" data-motion="enter" data-y="-6" data-delay="1900" data-duration="350"/>
+                </g>
+                <rect x="216" y="64" width="112" height="112" rx="14"/>
+                <rect x="232" y="80" width="20" height="20" rx="4"/><rect x="292" y="80" width="20" height="20" rx="4"/><rect x="232" y="140" width="20" height="20" rx="4"/>
+                <path d="M264 84h6v6h-6zM276 96h6v6h-6zM264 108h6v6h-6zM288 120h6v6h-6zM300 132h6v6h-6zM264 140h6v6h-6zM276 152h6v6h-6zM300 152h6v6h-6z"/>
+                <circle class="sage" cx="272" cy="120" r="60" data-motion="ripple" data-delay="800" data-duration="800"/>
+                <circle class="sage" cx="272" cy="120" r="72" data-motion="ripple" data-delay="1000" data-duration="800"/>
+                <circle class="sage" cx="272" cy="120" r="84" data-motion="ripple" data-delay="1200" data-duration="800"/>
+                <text x="272" y="202" text-anchor="middle">Monk Tag</text>
+                <text class="t-sage" x="88" y="224" text-anchor="middle" data-motion="reveal" data-delay="2200" data-duration="350">Locked</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Monk Tag</h4><span class="badge caption-3">Free · In build</span></div>
+                <p class="body-6 muted">Print a free QR card and keep it away from your bed. Scanning it is the only way to unlock, with a 24 hour emergency path if the card is ever lost. Any NFC sticker works too.</p>
+              </div>
+            </div>
+
+            <!-- Scene 3: Noisy grid to text launcher (settles 1940ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-launcher" aria-labelledby="tab-launcher" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <rect x="110" y="10" width="140" height="220" rx="22"/>
+                <rect class="dim" x="116" y="16" width="128" height="208" rx="16"/>
+                <g data-motion="ghost" data-delay="0" data-duration="1300">
+                  <rect x="129" y="40" width="21" height="21" rx="6"/><rect x="156" y="40" width="21" height="21" rx="6"/><rect x="183" y="40" width="21" height="21" rx="6"/><rect x="210" y="40" width="21" height="21" rx="6"/><rect x="129" y="67" width="21" height="21" rx="6"/><rect x="156" y="67" width="21" height="21" rx="6"/><rect x="183" y="67" width="21" height="21" rx="6"/><rect x="210" y="67" width="21" height="21" rx="6"/><rect x="129" y="94" width="21" height="21" rx="6"/><rect x="156" y="94" width="21" height="21" rx="6"/><rect x="183" y="94" width="21" height="21" rx="6"/><rect x="210" y="94" width="21" height="21" rx="6"/><rect x="129" y="121" width="21" height="21" rx="6"/><rect x="156" y="121" width="21" height="21" rx="6"/><rect x="183" y="121" width="21" height="21" rx="6"/><rect x="210" y="121" width="21" height="21" rx="6"/><rect x="129" y="192" width="21" height="21" rx="6"/><rect x="156" y="192" width="21" height="21" rx="6"/><rect x="183" y="192" width="21" height="21" rx="6"/><rect x="210" y="192" width="21" height="21" rx="6"/>
+                  <circle class="fill-terra" cx="148" cy="42" r="4"/><circle class="fill-terra" cx="202" cy="69" r="4"/><circle class="fill-terra" cx="175" cy="96" r="4"/><circle class="fill-terra" cx="229" cy="123" r="4"/><circle class="fill-terra" cx="175" cy="194" r="4"/>
+                </g>
+                <text class="mono s22" x="132" y="58" data-motion="reveal" data-delay="1000" data-duration="400">9:41</text>
+                <text class="s17" x="132" y="96" data-motion="reveal" data-delay="1100" data-duration="400">Phone</text>
+                <text class="s17" x="132" y="124" data-motion="reveal" data-delay="1210" data-duration="400">Messages</text>
+                <text class="s17" x="132" y="152" data-motion="reveal" data-delay="1320" data-duration="400">Maps</text>
+                <text class="s17" x="132" y="180" data-motion="reveal" data-delay="1430" data-duration="400">Notes</text>
+                <text class="s17" x="132" y="208" data-motion="reveal" data-delay="1540" data-duration="400">Calendar</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Text launcher</h4><span class="badge badge-sage caption-3">Free</span></div>
+                <p class="body-6 muted">Five calm text rows and a clock replace the badged icon grid. A widget on iPhone today, and a full home screen launcher on Android next.</p>
+              </div>
+            </div>
+
+            <!-- Scene 4: Device vault (settles 2500ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <path class="sage" d="M132 20H208A22 22 0 0 1 230 42V198A22 22 0 0 1 208 220H132A22 22 0 0 1 110 198V42A22 22 0 0 1 132 20Z" pathLength="1" data-motion="draw" data-delay="0" data-duration="900"/>
+                <rect class="dim" x="116" y="26" width="108" height="188" rx="16"/>
+                <path class="sage" d="M187.6 87.7A30 30 0 1 1 152.4 87.7" pathLength="1" data-motion="draw" data-delay="600" data-duration="800"/>
+                <circle class="fill-sage" cx="170" cy="82" r="3.5" data-motion="reveal" data-delay="1400" data-duration="300"/>
+                <text x="170" y="176" text-anchor="middle">On this phone</text>
+                <path class="dim" d="M286 80h40a12 12 0 0 0 1-24a17 17 0 0 0-32-3a13 13 0 0 0-9 27z"/>
+                <path class="dim dashed" d="M232 96L288 78"/>
+                <circle class="fill-terra" r="3.5" data-motion="signal" data-path="M186 110L229 96" data-delay="1200" data-duration="500"/>
+                <circle class="fill-terra" r="3.5" data-motion="signal" data-path="M186 110L229 96" data-delay="1450" data-duration="500"/>
+                <circle class="fill-terra" r="3.5" data-motion="signal" data-path="M186 110L229 96" data-delay="1700" data-duration="500"/>
+                <g data-motion="reveal" data-delay="2200" data-duration="300"><path class="terra" d="M246 82l12 12M258 82l-12 12"/></g>
+                <text class="t-muted s13" x="306" y="104" text-anchor="middle">No cloud copy</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Device vault</h4><span class="badge badge-sage caption-3">Free</span></div>
+                <p class="body-6 muted">Rules, counts, and settings live on your phone. Mauna has no server to send them to.</p>
+              </div>
+            </div>
+
+            <!-- Scene 5: Earn It (settles 3200ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-earn" aria-labelledby="tab-earn" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <rect class="dim" x="12" y="28" width="104" height="176" rx="14"/>
+                <rect class="dim" x="128" y="28" width="104" height="176" rx="14"/>
+                <rect class="dim" x="244" y="28" width="104" height="176" rx="14"/>
+                <path class="dim" d="M64 68a32 32 0 1 1 0 64a32 32 0 1 1 0-64"/>
+                <path class="sage" d="M64 68a32 32 0 1 1 0 64a32 32 0 1 1 0-64" pathLength="1" data-motion="draw" data-delay="0" data-duration="1500"/>
+                <text class="mono s16" x="64" y="105" text-anchor="middle">15s</text>
+                <text x="64" y="186" text-anchor="middle">Breathe</text>
+                <text class="t-muted s13" x="180" y="72" text-anchor="middle">Why open it?</text>
+                <g data-motion="reveal" data-delay="1300" data-duration="500">
+                  <text x="180" y="100" text-anchor="middle">Check one</text><text x="180" y="118" text-anchor="middle">message</text>
+                </g>
+                <path d="M144 128H216" pathLength="1" data-motion="draw" data-delay="1300" data-duration="700"/>
+                <text x="180" y="186" text-anchor="middle">Intention</text>
+                <path class="dim" d="M258 94v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12"/>
+                <path class="sage" d="M258 94v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12" pathLength="1" data-motion="draw" data-delay="2000" data-duration="1200"/>
+                <text class="mono" x="296" y="140" text-anchor="middle">20 steps</text>
+                <text x="296" y="186" text-anchor="middle">Steps</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Earn It</h4><span class="badge caption-3">Pro · In build</span></div>
+                <p class="body-6 muted">Make a blocked app cost something: start with a breathing pause today, with typed intention and 10, 20, or 50 step unlocks arriving next.</p>
+              </div>
+            </div>
+
+            <!-- Scene 6: Weekly Focus Receipt (settles 2300ms) -->
+            <div class="mech-panel card" role="tabpanel" id="panel-receipt" aria-labelledby="tab-receipt" tabindex="0">
+              <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
+                <path d="M90 16H270V212l-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8Z" pathLength="1" data-motion="draw" data-delay="0" data-duration="900"/>
+                <text class="mono t-track" x="180" y="44" text-anchor="middle" data-brand-name>MAUNA</text>
+                <text class="t-muted s13" x="180" y="64" text-anchor="middle">Weekly Focus Receipt</text>
+                <path class="dim dashed" d="M104 78H256"/>
+                <text class="mono s13" x="104" y="100" data-motion="reveal" data-delay="700" data-duration="400">Reaches blocked</text>
+                <path class="sage" d="M226 96H256" pathLength="1" data-motion="draw" data-delay="900" data-duration="300"/>
+                <text class="mono s13" x="104" y="126" data-motion="reveal" data-delay="880" data-duration="400">Hours protected</text>
+                <path class="sage" d="M226 122H256" pathLength="1" data-motion="draw" data-delay="1080" data-duration="300"/>
+                <text class="mono s13" x="104" y="152" data-motion="reveal" data-delay="1060" data-duration="400">Quiet streak</text>
+                <path class="sage" d="M226 148H256" pathLength="1" data-motion="draw" data-delay="1260" data-duration="300"/>
+                <text class="mono s13" x="104" y="178" data-motion="reveal" data-delay="1240" data-duration="400">Resisted most</text>
+                <path class="sage" d="M226 174H256" pathLength="1" data-motion="draw" data-delay="1440" data-duration="300"/>
+                <text class="mono t-muted s13" x="180" y="198" text-anchor="middle" data-motion="reveal" data-delay="1900" data-duration="400">Counted on this phone</text>
+              </svg></div>
+              <div class="mech-copy">
+                <div class="mech-meta"><h4 class="title-2">Focus Receipt</h4><span class="badge caption-3">Pro · In build</span></div>
+                <p class="body-6 muted">A plain receipt of your week built only from what Mauna counts itself: reaches blocked, hours protected, and longest quiet streak. Share it as a 9:16 image.</p>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <h3 class="title-2 also-head">Also inside</h3>
         <div class="grid-3">
-          <div class="card">
-            <span class="caption-3 mono muted">01</span>
-            <h3 class="title-2" style="margin-top:12px;">Allow Screen Time</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Grant Apple device permission first so your exact installed apps appear immediately inside the picker.</p>
-          </div>
-          <div class="card">
-            <span class="caption-3 mono muted">02</span>
-            <h3 class="title-2" style="margin-top:12px;">Set one promise</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Choose quiet hours, apps to shield, and pause length in one plain sentence you can adjust anytime.</p>
-          </div>
-          <div class="card">
-            <span class="caption-3 mono muted">03</span>
-            <h3 class="title-2" style="margin-top:12px;">Keep the quiet</h3>
-            <p class="body-6 muted" style="margin-top:8px;">Open your text widget to launch essentials while blocked apps pause and count every reach locally.</p>
-          </div>
+          <article class="card stack-100">
+            <div class="mech-meta"><h4 class="title-2">Strict lock and detox</h4><span class="badge caption-3">Pro</span></div>
+            <p class="body-6 muted">Keep strict mode locked while a block runs, or begin a 30 day detox with a 24 hour emergency cool off.</p>
+          </article>
+          <article class="card stack-100">
+            <div class="mech-meta"><h4 class="title-2">Daily usage limits</h4><span class="badge caption-3">Pro</span></div>
+            <p class="body-6 muted">Cap distracting apps per day and see your Screen Time report, which never leaves Apple's private sandbox.</p>
+          </article>
+          <article class="card stack-100">
+            <div class="mech-meta"><h4 class="title-2">Live Activity</h4><span class="badge caption-3">In build</span></div>
+            <p class="body-6 muted">See the time left on an active block from your Lock Screen and Dynamic Island.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- Privacy architecture: Diagram C -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 sage">Privacy by architecture</span>
+          <h2 class="heading-2">Two platforms. One boundary. No server.</h2>
+          <p class="body-3 muted">On iPhone, Apple Screen Time frameworks enforce every block. On Android, the launcher and usage access run entirely on the phone. Purchases go straight to Apple or Google.</p>
+        </div>
+
+        <figure class="illus proof card" data-illustration aria-labelledby="proof-title">
+          <div class="illus-head">
+            <h3 id="proof-title" class="title-2">Every route ends on the phone.</h3>
+            <button class="replay caption-3" type="button" data-replay hidden>Replay</button>
+          </div>
+          <span class="sr-only" aria-live="polite" aria-atomic="true" data-motion-status></span>
+
+          <svg class="proof-desktop" viewBox="0 0 1040 300" aria-hidden="true">
+            <text class="t-muted" x="230" y="30" text-anchor="end">iOS</text>
+            <text class="t-muted" x="810" y="30">Android</text>
+            <text class="mono" x="230" y="75" text-anchor="end">FamilyControls</text>
+            <path class="track" d="M240 70C320 70 320 150 400 150"/>
+            <path class="sage" d="M240 70C320 70 320 150 400 150" pathLength="1" data-motion="draw" data-delay="80" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M240 70C320 70 320 150 400 150" data-delay="180" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M240 70C320 70 320 150 400 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono" x="810" y="75">CATEGORY_HOME</text>
+            <path class="track" d="M800 70C720 70 720 150 640 150"/>
+            <path class="sage" d="M800 70C720 70 720 150 640 150" pathLength="1" data-motion="draw" data-delay="140" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M800 70C720 70 720 150 640 150" data-delay="240" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M800 70C720 70 720 150 640 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono" x="230" y="155" text-anchor="end">ManagedSettings</text>
+            <path class="track" d="M240 150C320 150 320 150 400 150"/>
+            <path class="sage" d="M240 150C320 150 320 150 400 150" pathLength="1" data-motion="draw" data-delay="180" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M240 150C320 150 320 150 400 150" data-delay="280" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M240 150C320 150 320 150 400 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono" x="810" y="155">UsageStatsManager</text>
+            <path class="track" d="M800 150C720 150 720 150 640 150"/>
+            <path class="sage" d="M800 150C720 150 720 150 640 150" pathLength="1" data-motion="draw" data-delay="240" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M800 150C720 150 720 150 640 150" data-delay="340" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M800 150C720 150 720 150 640 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono" x="230" y="235" text-anchor="end">StoreKit 2</text>
+            <path class="track" d="M240 230C320 230 320 150 400 150"/>
+            <path class="sage" d="M240 230C320 230 320 150 400 150" pathLength="1" data-motion="draw" data-delay="280" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M240 230C320 230 320 150 400 150" data-delay="380" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M240 230C320 230 320 150 400 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono" x="810" y="235">Play Billing</text>
+            <path class="track" d="M800 230C720 230 720 150 640 150"/>
+            <path class="sage" d="M800 230C720 230 720 150 640 150" pathLength="1" data-motion="draw" data-delay="340" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M800 230C720 230 720 150 640 150" data-delay="440" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M800 230C720 230 720 150 640 150" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <g data-motion="reveal" data-delay="600" data-duration="400"><rect class="sage dashed" x="400" y="70" width="240" height="160" rx="20"/></g>
+            <path class="sage" d="M535.3 107A26 26 0 1 1 504.7 107" pathLength="1" data-motion="draw" data-delay="900" data-duration="800"/>
+            <circle class="fill-sage" cx="520" cy="102" r="3.5" data-motion="reveal" data-delay="1700" data-duration="300"/>
+            <text class="s16" x="520" y="190" text-anchor="middle">On this phone</text>
+            <text class="mono t-sage s13" x="520" y="212" text-anchor="middle">Data Not Collected</text>
+            <path class="dim" d="M495 40h40a10 10 0 0 0 0-20a14 14 0 0 0-26-4a11 11 0 0 0-14 24z"/>
+            <path class="dim dashed" d="M520 68V40"/>
+            <circle class="fill-terra" r="3.5" data-motion="signal" data-path="M520 70V50" data-delay="1500" data-duration="300"/>
+            <g data-motion="reveal" data-delay="1800" data-duration="300"><path class="terra" d="M514 48l12 12M526 48l-12 12"/></g>
+            <text class="t-muted s13" x="556" y="32">No Mauna server</text>
+          </svg>
+
+          <svg class="proof-mobile" viewBox="0 0 326 400" aria-hidden="true">
+            <text class="t-muted s12" x="140" y="14" text-anchor="end">iOS</text>
+            <text class="t-muted s12" x="186" y="14">Android</text>
+            <text class="mono s12" x="140" y="40" text-anchor="end">FamilyControls</text>
+            <path class="track" d="M146 36H150C158 36 158 42 158 50V164"/>
+            <path class="sage" d="M146 36H150C158 36 158 42 158 50V164" pathLength="1" data-motion="draw" data-delay="80" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M146 36H150C158 36 158 42 158 50V164" data-delay="180" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M146 36H150C158 36 158 42 158 50V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono s12" x="186" y="40">CATEGORY_HOME</text>
+            <path class="track" d="M180 36H176C168 36 168 42 168 50V164"/>
+            <path class="sage" d="M180 36H176C168 36 168 42 168 50V164" pathLength="1" data-motion="draw" data-delay="140" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M180 36H176C168 36 168 42 168 50V164" data-delay="240" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M180 36H176C168 36 168 42 168 50V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono s12" x="140" y="66" text-anchor="end">ManagedSettings</text>
+            <path class="track" d="M146 62H150C158 62 158 68 158 76V164"/>
+            <path class="sage" d="M146 62H150C158 62 158 68 158 76V164" pathLength="1" data-motion="draw" data-delay="180" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M146 62H150C158 62 158 68 158 76V164" data-delay="280" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M146 62H150C158 62 158 68 158 76V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono s12" x="186" y="66">UsageStatsManager</text>
+            <path class="track" d="M180 62H176C168 62 168 68 168 76V164"/>
+            <path class="sage" d="M180 62H176C168 62 168 68 168 76V164" pathLength="1" data-motion="draw" data-delay="240" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M180 62H176C168 62 168 68 168 76V164" data-delay="340" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M180 62H176C168 62 168 68 168 76V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono s12" x="140" y="92" text-anchor="end">StoreKit 2</text>
+            <path class="track" d="M146 88H150C158 88 158 94 158 102V164"/>
+            <path class="sage" d="M146 88H150C158 88 158 94 158 102V164" pathLength="1" data-motion="draw" data-delay="280" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M146 88H150C158 88 158 94 158 102V164" data-delay="380" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M146 88H150C158 88 158 94 158 102V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <text class="mono s12" x="186" y="92">Play Billing</text>
+            <path class="track" d="M180 88H176C168 88 168 94 168 102V164"/>
+            <path class="sage" d="M180 88H176C168 88 168 94 168 102V164" pathLength="1" data-motion="draw" data-delay="340" data-duration="600"/>
+            <circle class="fill-sage" r="3.5" data-motion="signal" data-path="M180 88H176C168 88 168 94 168 102V164" data-delay="440" data-duration="600"/>
+            <rect class="fill-sage" x="-6" y="-2" width="12" height="4" rx="2" data-motion="flow" data-path="M180 88H176C168 88 168 94 168 102V164" data-rotate="1" data-delay="2100" data-duration="2500"/>
+            <g data-motion="reveal" data-delay="600" data-duration="400"><rect class="sage dashed" x="48" y="164" width="230" height="140" rx="16"/></g>
+            <path class="sage" d="M175.9 198.2A22 22 0 1 1 150.1 198.2" pathLength="1" data-motion="draw" data-delay="900" data-duration="800"/>
+            <circle class="fill-sage" cx="163" cy="194" r="3" data-motion="reveal" data-delay="1700" data-duration="300"/>
+            <text class="s16" x="163" y="266" text-anchor="middle">On this phone</text>
+            <text class="mono t-sage s12" x="163" y="286" text-anchor="middle">Data Not Collected</text>
+            <path class="dim dashed" d="M163 306V336"/>
+            <circle class="fill-terra" r="3" data-motion="signal" data-path="M163 308V330" data-delay="1500" data-duration="300"/>
+            <g data-motion="reveal" data-delay="1800" data-duration="300"><path class="terra" d="M157 315l12 12M169 315l-12 12"/></g>
+            <path class="dim" d="M138 372h40a10 10 0 0 0 0-20a14 14 0 0 0-26-4a11 11 0 0 0-14 24z"/>
+            <text class="t-muted s12" x="196" y="364">No Mauna server</text>
+          </svg>
+
+          <p class="caption-2 muted proof-caption">Purchases are handled by Apple or Google. Mauna never sees payment details, and no Mauna server exists to receive anything else.</p>
+        </figure>
       </div>
     </section>
 
@@ -213,13 +505,13 @@
         </div>
 
         <div class="calc-grid">
-          <div class="card stack-300" style="justify-content:center;">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <div class="card stack-300 justify-center">
+            <div class="row-between align-baseline">
               <label for="hours-slider" class="title-2">Daily distracting screen time</label>
               <span id="hours-out" class="heading-4 mono sage">3.5 h</span>
             </div>
             <input id="hours-slider" class="range-input" type="range" min="1" max="10" step="0.5" value="3.5" />
-            <div style="display:flex;justify-content:space-between;" class="caption-4 muted mono">
+            <div class="row-between caption-4 muted mono">
               <span>1 h</span><span>5 h</span><span>10 h</span>
             </div>
           </div>
@@ -229,7 +521,7 @@
               <span class="caption-4 muted">Full 24 hour days every year</span>
               <span id="days-out" class="heading-3 mono terracotta">53 days</span>
             </div>
-            <div class="grid-2" style="gap:12px;">
+            <div class="grid-2 gap-100">
               <div class="card-inner calc-stat">
                 <span class="caption-5 muted">Waking weeks yearly</span>
                 <span id="weeks-out" class="title-1 mono">11.4 weeks</span>
@@ -262,7 +554,7 @@
           </article>
 
           <article class="card price-card featured">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="row-between align-center">
               <span class="caption-3 sage">Annual</span>
               <span class="badge badge-sage caption-3">Best value</span>
             </div>
@@ -291,28 +583,36 @@
 
         <div class="faq-list">
           <details class="faq-item">
-            <summary class="title-3">Does Mauna upload my screen time or app history?<span class="faq-plus title-2">+</span></summary>
-            <p class="body-6">No. Mauna has zero backend servers, zero accounts, and zero third party analytics SDKs. Purchases use native StoreKit 2 and Play Billing directly.</p>
+            <summary class="title-3">Does Mauna upload my screen time or app history?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">No. Mauna has zero backend servers, zero accounts, and zero third party analytics SDKs. Purchases use Apple and Google billing directly.</p>
           </details>
           <details class="faq-item">
-            <summary class="title-3">What is included on the free plan?<span class="faq-plus title-2">+</span></summary>
+            <summary class="title-3">What is included on the free plan?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
             <p class="body-6">Unlimited manual blocking, the Counting Shield, one recurring schedule, and five text widget launcher apps.</p>
           </details>
           <details class="faq-item">
-            <summary class="title-3">Can I turn off strict mode mid block?<span class="faq-plus title-2">+</span></summary>
+            <summary class="title-3">Can I turn off strict mode mid block?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
             <p class="body-6">No. When strict mode is enabled and a timed block, schedule, or detox is active, the toggle stays locked until the rule finishes.</p>
           </details>
           <details class="faq-item">
-            <summary class="title-3">How does the 30 day detox uninstall lock work?<span class="faq-plus title-2">+</span></summary>
-            <p class="body-6">It uses Apple denyAppRemoval to block deleting apps during your detox. Stopping early requires typing a confirmation phrase and waiting 24 hours.</p>
+            <summary class="title-3">How does the 30 day detox uninstall lock work?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">Apple's Screen Time setting blocks deleting apps during your detox. Stopping early requires typing a confirmation phrase and waiting 24 hours.</p>
           </details>
           <details class="faq-item">
-            <summary class="title-3">Why does Mauna use a separate App Store subtitle with Monk Mode?<span class="faq-plus title-2">+</span></summary>
-            <p class="body-6">Mauna means vow of silence. Keeping Monk Mode in the subtitle helps people searching for focused digital detox tools discover us cleanly.</p>
+            <summary class="title-3">What is a Monk Tag?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">A QR card you print for free, or any NFC sticker. Lock apps with it, and only scanning the same tag unlocks them. Lose it and an emergency unlock asks for a typed phrase and a 24 hour wait.</p>
           </details>
           <details class="faq-item">
-            <summary class="title-3">When is the Android minimalist launcher arriving?<span class="faq-plus title-2">+</span></summary>
-            <p class="body-6">iOS ships first. The native Kotlin and Jetpack Compose launcher follows for Google Play with the same pricing and zero tracking pledge.</p>
+            <summary class="title-3">What is Earn It?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">An optional pause before a blocked app opens: a breathing countdown, a typed intention, or a short walk counted on device.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">What does the name Mauna mean?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">Mauna means a chosen vow of silence. The name reflects a calmer phone without streaks, nagging reminders, or social feeds.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">When is the Android minimalist launcher arriving?<span class="faq-plus title-2" aria-hidden="true">+</span></summary>
+            <p class="body-6">iOS ships first. The Android app follows on Google Play as a minimalist home screen launcher with the same blocking, pricing, and zero tracking pledge.</p>
           </details>
         </div>
       </div>
@@ -320,17 +620,17 @@
 
     <!-- Final CTA -->
     <section class="section reveal">
-      <div class="container hero-inner" style="text-align:center;">
+      <div class="container hero-inner text-center">
         <img src="favicon.svg" alt="" width="40" height="40" />
-        <h2 class="heading-2" style="max-width:680px;">Start with one quiet evening tonight.</h2>
-        <p class="body-3 muted" style="max-width:520px;">Join early access for TestFlight on iOS and the Google Play closed test.</p>
+        <h2 class="heading-2 measure-680">Start with one quiet evening tonight.</h2>
+        <p class="body-3 muted measure-520">Join early access for TestFlight on iOS and the Google Play closed test.</p>
         <form class="waitlist-form" novalidate>
           <div class="waitlist-row">
-            <label for="email-footer" class="skip-link">Email address</label>
+            <label for="email-footer" class="sr-only">Email address</label>
             <input id="email-footer" class="waitlist-input body-6" type="email" placeholder="you@example.com" autocomplete="email" required />
             <button type="submit" class="btn btn-primary button-md">Join early access</button>
           </div>
-          <p class="waitlist-msg caption-2 muted" aria-live="polite">Zero trackers. Preview form validates locally.</p>
+          <p class="waitlist-msg caption-2 muted" aria-live="polite">Early access opens on TestFlight first, then Google Play. Zero trackers.</p>
         </form>
       </div>
     </section>
@@ -340,7 +640,7 @@
     <div class="container footer-row">
       <div class="brand">
         <img src="favicon.svg" alt="" width="20" height="20" />
-        <span class="caption-2 muted">Mauna · maunaphone.app</span>
+        <span class="caption-2 muted" data-brand-name>Mauna</span>
       </div>
       <div class="footer-links caption-2 muted">
         <a href="privacy.html">Privacy policy</a>

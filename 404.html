@@ -4,15 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found: Mauna</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html, body { margin: 0; background: #000000; color: #f5f2eb; font-family: system-ui, sans-serif; }
+    main { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 0 16px; text-align: center; }
+    h1 { margin: 0; font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+    p { margin: 0; max-width: 420px; font-size: 1rem; line-height: 1.5rem; color: rgba(245, 242, 235, 0.62); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border-radius: 9999px; background: #95ae87; color: #000000; font-weight: 600; text-decoration: none; }
+    .btn:focus-visible { outline: 2px solid #f5f2eb; outline-offset: 2px; }
+  </style>
 </head>
 <body>
-  <main class="container hero-inner" style="min-height:100vh;justify-content:center;">
-    <img src="favicon.svg" alt="Mauna logo mark" width="48" height="48" />
-    <h1 class="heading-2">Nothing here. Just quiet.</h1>
-    <p class="body-3 muted" style="max-width:420px;">The page you requested does not exist on maunaphone.app.</p>
-    <a href="index.html" class="btn btn-primary button-md">Return home</a>
+  <main>
+    <svg width="48" height="48" viewBox="0 0 1024 1024" role="img" aria-label="Mauna logo mark">
+      <rect width="1024" height="1024" rx="224" fill="#0A0A0B"/>
+      <path d="M 674.2 288.7 A 276 276 0 1 1 349.8 288.7" fill="none" stroke="#F5F2EB" stroke-width="76" stroke-linecap="round"/>
+      <circle cx="512" cy="236" r="62" fill="#95AE87"/>
+    </svg>
+    <h1>Nothing here. Just quiet.</h1>
+    <p>The page you requested does not exist here.</p>
+    <a id="home-link" href="index.html" class="btn">Return home</a>
   </main>
+  <script>document.getElementById('home-link').href = location.pathname.startsWith('/mauna/') ? '/mauna/' : '/';</script>
 </body>
 </html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mauna: Quiet app blocker with zero tracking</title>
+  <meta name="description" content="Block distracting apps, count every reach, and keep your phone quiet. Built with native Screen Time APIs and zero servers. Data Not Collected." />
+  <meta property="og:title" content="Mauna: The quiet phone. Nothing leaves it." />
+  <meta property="og:description" content="Privacy first app blocker for iOS and upcoming minimalist launcher for Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/04-today-active.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does Mauna upload my screen time data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Mauna has zero backend servers, zero accounts, and zero analytics SDKs. Apple enforces blocking directly on your device." } },
+      { "@type": "Question", "name": "What does Mauna include for free?", "acceptedAnswer": { "@type": "Answer", "text": "Unlimited manual blocks, the Counting Shield, one recurring schedule, and five text launcher widget apps." } },
+      { "@type": "Question", "name": "How much does Mauna Pro cost?", "acceptedAnswer": { "@type": "Answer", "text": "In the US: $1.99 per week, $19.99 per year with a 14 day free trial, or $49.99 once for lifetime access. In India: ₹79 per week, ₹799 per year, or ₹1,999 lifetime." } },
+      { "@type": "Question", "name": "Can I unlock apps during strict mode?", "acceptedAnswer": { "@type": "Answer", "text": "No. When strict mode is active during a timed block, schedule, or 30 day detox, early unblock and the toggle stay locked until the rule finishes." } },
+      { "@type": "Question", "name": "What happens during the 30 day detox?", "acceptedAnswer": { "@type": "Answer", "text": "Apple temporarily disables app deletion on your phone until the detox finishes. An emergency stop requires typing a phrase and waiting 24 hours." } },
+      { "@type": "Question", "name": "Is Mauna available on Android?", "acceptedAnswer": { "@type": "Answer", "text": "iOS launches first. A native Kotlin minimalist launcher and app blocker for Google Play follows with identical privacy commitments." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link button-sm">Skip to content</a>
+
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="brand" aria-current="page">
+        <img src="favicon.svg" alt="Mauna logo mark" width="24" height="24" />
+        <span class="title-4">Mauna</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link title-4">Features</a>
+        <a href="#calculator" class="nav-link title-4">Calculator</a>
+        <a href="#pricing" class="nav-link title-4">Pricing</a>
+        <a href="#faq" class="nav-link title-4">FAQ</a>
+      </div>
+      <a href="#waitlist" class="btn btn-sm button-sm nav-cta-desktop">Join early access</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-lines"><span></span><span></span></span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#features" class="heading-4">Features</a>
+    <a href="#calculator" class="heading-4">Calculator</a>
+    <a href="#pricing" class="heading-4">Pricing</a>
+    <a href="#faq" class="heading-4">FAQ</a>
+    <a href="#waitlist" class="btn btn-primary button-md" style="align-self:flex-start;">Join early access</a>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <span class="badge badge-sage caption-3">
+          <span class="badge-dot" aria-hidden="true"></span>
+          App Store label: Data Not Collected
+        </span>
+        <h1 class="heading-1 hero-heading">
+          The quiet phone.<br />Nothing leaves it.
+        </h1>
+        <p class="body-3 hero-sub">
+          Mauna replaces mindless loops with a Counting Shield, text only home screen, and honest friction built directly on Apple Screen Time.
+        </p>
+
+        <form id="waitlist" class="waitlist-form" novalidate>
+          <div class="waitlist-row">
+            <label for="email-hero" class="skip-link">Email address</label>
+            <input id="email-hero" class="waitlist-input body-6" type="email" placeholder="you@example.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary button-md">Join early access</button>
+          </div>
+          <p class="waitlist-msg caption-2 muted" aria-live="polite">No account required. No tracking. Unsubscribe anytime.</p>
+        </form>
+
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <img src="assets/01-onboarding-demo.png" alt="Mauna onboarding screen with live Counting Shield animation preview" width="402" height="874" />
+          </div>
+          <div class="phone-frame phone-frame-center">
+            <img src="assets/04-today-active.png" alt="Mauna Today screen showing active focus ring, blocked reach counter, and scheduled hours" width="402" height="874" />
+          </div>
+          <div class="phone-frame">
+            <img src="assets/05-rules-timeline.png" alt="Mauna Rules timeline displaying daily schedules, mindful delay, time limits, and 30 day detox" width="402" height="874" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem to Solution / Benefits -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 sage">Why Mauna</span>
+          <h2 class="heading-2">Built for the moment you reach without thinking.</h2>
+          <p class="body-3 muted">Native Screen Time blockers stop apps cleanly, while harsh subscription walls push users back to doomscrolling. Mauna stays calm, strict, and local.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3 class="title-2">Counting Shield</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Every blocked open displays your exact count for the day so habit breaks itself without streaks or guilt.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+            </div>
+            <h3 class="title-2">Quiet home screen</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Replace glossy icon grids with a calm text list widget on iOS and a native text launcher on Android.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3 class="title-2">Zero data collected</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Native StoreKit 2 billing with zero analytics SDKs and zero cloud accounts. Your usage never exits your phone.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <h3 class="title-2">Strict lock and detox</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Keep strict mode locked while a block runs, or begin a 30 day detox with a 24 hour emergency cool off.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 12h4l3-6 4 12 2-6h3"/></svg>
+            </div>
+            <h3 class="title-2">Mindful pause window</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Wait 5 to 60 seconds, breathe intentionally, and pick a short 1, 5, 10, or 15 minute session before reopening.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 19h16M6 15l4-4 4 3 4-7"/></svg>
+            </div>
+            <h3 class="title-2">Daily usage limits</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Cap distracting apps per day and view Screen Time reports rendered strictly inside Apple ExtensionKit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mandatory Tagline Reveal Section (B11) -->
+    <section class="tagline-section" aria-label="Brand statement">
+      <div class="container">
+        <p id="tagline-reveal" class="heading-2 tagline-text">
+          <span class="tagline-word">Mauna</span>
+          <span class="tagline-word">means</span>
+          <span class="tagline-word">silence</span>
+          <span class="tagline-word">chosen</span>
+          <span class="tagline-word">on</span>
+          <span class="tagline-word">purpose,</span>
+          <span class="tagline-word">so</span>
+          <span class="tagline-word">your</span>
+          <span class="tagline-word">attention</span>
+          <span class="tagline-word">belongs</span>
+          <span class="tagline-word">to</span>
+          <span class="tagline-word">you</span>
+          <span class="tagline-word">again.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section-tight reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 sage">How it works</span>
+          <h2 class="heading-3">Ready in under a minute.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="caption-3 mono muted">01</span>
+            <h3 class="title-2" style="margin-top:12px;">Allow Screen Time</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Grant Apple device permission first so your exact installed apps appear immediately inside the picker.</p>
+          </div>
+          <div class="card">
+            <span class="caption-3 mono muted">02</span>
+            <h3 class="title-2" style="margin-top:12px;">Set one promise</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Choose quiet hours, apps to shield, and pause length in one plain sentence you can adjust anytime.</p>
+          </div>
+          <div class="card">
+            <span class="caption-3 mono muted">03</span>
+            <h3 class="title-2" style="margin-top:12px;">Keep the quiet</h3>
+            <p class="body-6 muted" style="margin-top:8px;">Open your text widget to launch essentials while blocked apps pause and count every reach locally.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lost Days Calculator -->
+    <section id="calculator" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 terracotta">Reality check</span>
+          <h2 class="heading-3">How many full days a year does your phone cost you?</h2>
+          <p class="body-3 muted">Slide to your daily distracting screen time to see the compounding annual cost.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card stack-300" style="justify-content:center;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <label for="hours-slider" class="title-2">Daily distracting screen time</label>
+              <span id="hours-out" class="heading-4 mono sage">3.5 h</span>
+            </div>
+            <input id="hours-slider" class="range-input" type="range" min="1" max="10" step="0.5" value="3.5" />
+            <div style="display:flex;justify-content:space-between;" class="caption-4 muted mono">
+              <span>1 h</span><span>5 h</span><span>10 h</span>
+            </div>
+          </div>
+
+          <div class="card stack-200">
+            <div class="card-inner calc-stat">
+              <span class="caption-4 muted">Full 24 hour days every year</span>
+              <span id="days-out" class="heading-3 mono terracotta">53 days</span>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="card-inner calc-stat">
+                <span class="caption-5 muted">Waking weeks yearly</span>
+                <span id="weeks-out" class="title-1 mono">11.4 weeks</span>
+              </div>
+              <div class="card-inner calc-stat">
+                <span class="caption-5 muted">Total in a decade</span>
+                <span id="decade-out" class="title-1 mono">1.5 years</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 sage">Transparent pricing</span>
+          <h2 class="heading-3">A real free tier. Fair Pro pricing.</h2>
+          <p class="body-3 muted">Start free with unlimited manual blocking, Counting Shield, one schedule, and five widget apps. Localized pricing in India.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card price-card">
+            <span class="caption-3 muted">Weekly</span>
+            <p class="heading-4 mono">$1.99<span class="caption-2 muted"> / wk</span></p>
+            <p class="caption-2 muted">India: <span class="mono">₹79</span> per week. Ideal for exam week sprints.</p>
+            <div class="card-inner body-6 muted">Cancel anytime directly in Apple or Google settings.</div>
+          </article>
+
+          <article class="card price-card featured">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="caption-3 sage">Annual</span>
+              <span class="badge badge-sage caption-3">Best value</span>
+            </div>
+            <p class="heading-4 mono">$19.99<span class="caption-2 muted"> / yr</span></p>
+            <p class="caption-2 muted">India: <span class="mono">₹799</span> per year. Save 80% versus weekly.</p>
+            <div class="card-inner body-6">Includes a 14 day free trial and a friendly Day 12 reminder.</div>
+          </article>
+
+          <article class="card price-card">
+            <span class="caption-3 muted">Lifetime</span>
+            <p class="heading-4 mono">$49.99<span class="caption-2 muted"> once</span></p>
+            <p class="caption-2 muted">India: <span class="mono">₹1,999</span> once. Founder launch offer <span class="mono">$39.99</span> / <span class="mono">₹1,499</span>.</p>
+            <div class="card-inner body-6 muted">Pay once and keep every Pro rule forever with no renewals.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="caption-3 sage">FAQ</span>
+          <h2 class="heading-3">Straight answers before you install.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="title-3">Does Mauna upload my screen time or app history?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">No. Mauna has zero backend servers, zero accounts, and zero third party analytics SDKs. Purchases use native StoreKit 2 and Play Billing directly.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">What is included on the free plan?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">Unlimited manual blocking, the Counting Shield, one recurring schedule, and five text widget launcher apps.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">Can I turn off strict mode mid block?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">No. When strict mode is enabled and a timed block, schedule, or detox is active, the toggle stays locked until the rule finishes.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">How does the 30 day detox uninstall lock work?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">It uses Apple denyAppRemoval to block deleting apps during your detox. Stopping early requires typing a confirmation phrase and waiting 24 hours.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">Why does Mauna use a separate App Store subtitle with Monk Mode?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">Mauna means vow of silence. Keeping Monk Mode in the subtitle helps people searching for focused digital detox tools discover us cleanly.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="title-3">When is the Android minimalist launcher arriving?<span class="faq-plus title-2">+</span></summary>
+            <p class="body-6">iOS ships first. The native Kotlin and Jetpack Compose launcher follows for Google Play with the same pricing and zero tracking pledge.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section reveal">
+      <div class="container hero-inner" style="text-align:center;">
+        <img src="favicon.svg" alt="" width="40" height="40" />
+        <h2 class="heading-2" style="max-width:680px;">Start with one quiet evening tonight.</h2>
+        <p class="body-3 muted" style="max-width:520px;">Join early access for TestFlight on iOS and the Google Play closed test.</p>
+        <form class="waitlist-form" novalidate>
+          <div class="waitlist-row">
+            <label for="email-footer" class="skip-link">Email address</label>
+            <input id="email-footer" class="waitlist-input body-6" type="email" placeholder="you@example.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary button-md">Join early access</button>
+          </div>
+          <p class="waitlist-msg caption-2 muted" aria-live="polite">Zero trackers. Preview form validates locally.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <img src="favicon.svg" alt="" width="20" height="20" />
+        <span class="caption-2 muted">Mauna · maunaphone.app</span>
+      </div>
+      <div class="footer-links caption-2 muted">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

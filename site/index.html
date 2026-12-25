@@ -201,23 +201,30 @@
           <h2 class="heading-2">Six quiet mechanisms. One phone.</h2>
         </div>
 
-        <figure class="illus mech" data-illustration aria-labelledby="mech-title">
-          <div class="illus-head">
-            <h3 id="mech-title" class="title-2">Six mechanisms</h3>
-            <button class="replay caption-3" type="button" data-replay hidden>Replay</button>
-          </div>
-          <span class="sr-only" aria-live="polite" aria-atomic="true" data-motion-status></span>
-          <div class="mech-grid">
-            <div class="mech-tabs" role="tablist" aria-label="Mauna mechanisms" hidden>
-              <button class="mech-tab" type="button" role="tab" id="tab-shield" aria-controls="panel-shield" aria-selected="true"><span class="title-4">Counting Shield</span><span class="caption-5 muted mech-tab-line">Every reach, counted</span></button>
-              <button class="mech-tab" type="button" role="tab" id="tab-tag" aria-controls="panel-tag" aria-selected="false" tabindex="-1"><span class="title-4">Monk Tag</span><span class="caption-5 muted mech-tab-line">A free physical lock</span></button>
-              <button class="mech-tab" type="button" role="tab" id="tab-launcher" aria-controls="panel-launcher" aria-selected="false" tabindex="-1"><span class="title-4">Text launcher</span><span class="caption-5 muted mech-tab-line">A calm home screen</span></button>
-              <button class="mech-tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1"><span class="title-4">Device vault</span><span class="caption-5 muted mech-tab-line">No server to send to</span></button>
-              <button class="mech-tab" type="button" role="tab" id="tab-earn" aria-controls="panel-earn" aria-selected="false" tabindex="-1"><span class="title-4">Earn It</span><span class="caption-5 muted mech-tab-line">Friction that stays fresh</span></button>
-              <button class="mech-tab" type="button" role="tab" id="tab-receipt" aria-controls="panel-receipt" aria-selected="false" tabindex="-1"><span class="title-4">Focus Receipt</span><span class="caption-5 muted mech-tab-line">Your week, owned</span></button>
-            </div>
+        <div class="mech-runway" data-mech-runway>
+          <div class="mech-sticky">
+            <figure class="illus mech" data-illustration aria-labelledby="mech-title">
+              <div class="illus-head">
+                <h3 id="mech-title" class="title-2">Six mechanisms</h3>
+                <div class="illus-actions">
+                  <span class="caption-4 mono muted mech-step" data-mech-step>01 of 06</span>
+                  <button class="replay caption-3" type="button" data-replay hidden>Replay</button>
+                </div>
+              </div>
+              <div class="mech-progress" aria-hidden="true"><div class="mech-progress-fill" data-mech-progress></div></div>
+              <span class="sr-only" aria-live="polite" aria-atomic="true" data-motion-status></span>
+              <div class="mech-grid">
+                <div class="mech-tabs" role="tablist" aria-label="Mauna mechanisms" hidden>
+                  <button class="mech-tab" type="button" role="tab" id="tab-shield" aria-controls="panel-shield" aria-selected="true"><span class="title-4">Counting Shield</span><span class="caption-5 muted mech-tab-line">Every reach, counted</span></button>
+                  <button class="mech-tab" type="button" role="tab" id="tab-tag" aria-controls="panel-tag" aria-selected="false" tabindex="-1"><span class="title-4">Monk Tag</span><span class="caption-5 muted mech-tab-line">A free physical lock</span></button>
+                  <button class="mech-tab" type="button" role="tab" id="tab-launcher" aria-controls="panel-launcher" aria-selected="false" tabindex="-1"><span class="title-4">Text launcher</span><span class="caption-5 muted mech-tab-line">A calm home screen</span></button>
+                  <button class="mech-tab" type="button" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1"><span class="title-4">Device vault</span><span class="caption-5 muted mech-tab-line">No server to send to</span></button>
+                  <button class="mech-tab" type="button" role="tab" id="tab-earn" aria-controls="panel-earn" aria-selected="false" tabindex="-1"><span class="title-4">Earn It</span><span class="caption-5 muted mech-tab-line">Friction that stays fresh</span></button>
+                  <button class="mech-tab" type="button" role="tab" id="tab-receipt" aria-controls="panel-receipt" aria-selected="false" tabindex="-1"><span class="title-4">Focus Receipt</span><span class="caption-5 muted mech-tab-line">Your week, owned</span></button>
+                </div>
 
-            <!-- Scene 1: Counting Shield (settles 3600ms) -->
+                <div class="mech-stage">
+                <!-- Scene 1: Counting Shield (settles 3600ms) -->
             <div class="mech-panel card" role="tabpanel" id="panel-shield" aria-labelledby="tab-shield" tabindex="0">
               <div class="scene-wrap"><svg class="scene" viewBox="0 0 360 240" aria-hidden="true">
                 <path class="track" d="M24 122H128"/>
@@ -358,13 +365,16 @@
                 <path class="sage" d="M226 174H256" pathLength="1" data-motion="draw" data-delay="1440" data-duration="300"/>
                 <text class="mono t-muted s13" x="180" y="198" text-anchor="middle" data-motion="reveal" data-delay="1900" data-duration="400">Counted on this phone</text>
               </svg></div>
-              <div class="mech-copy">
-                <div class="mech-meta"><h4 class="title-2">Focus Receipt</h4><span class="badge caption-3">Pro · In build</span></div>
-                <p class="body-6 muted">A plain receipt of your week built only from what Mauna counts itself: reaches blocked, hours protected, and longest quiet streak. Share it as a 9:16 image.</p>
+                <div class="mech-copy">
+                  <div class="mech-meta"><h4 class="title-2">Focus Receipt</h4><span class="badge caption-3">Pro · In build</span></div>
+                  <p class="body-6 muted">A plain receipt of your week built only from what Mauna counts itself: reaches blocked, hours protected, and longest quiet streak. Share it as a 9:16 image.</p>
+                </div>
+                </div>
+                </div>
               </div>
-            </div>
+            </figure>
           </div>
-        </figure>
+        </div>
 
         <h3 class="title-2 also-head">Also inside</h3>
         <div class="grid-3">

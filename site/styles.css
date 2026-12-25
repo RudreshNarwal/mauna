@@ -123,6 +123,7 @@ button, input { font-family: inherit; }
 }
 
 .section { padding: var(--space-900) 0; }
+#how, #mechanisms, #privacy, #calculator, #pricing, #faq { scroll-margin-top: 84px; }
 
 /* Floating Compact Nav */
 .nav-wrap {
@@ -519,6 +520,10 @@ button, input { font-family: inherit; }
 .illus .connector path, .illus .vconnector path { vector-effect: non-scaling-stroke; }
 
 .illus-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-200); margin-bottom: var(--space-200); }
+.illus-actions { display: inline-flex; align-items: center; gap: var(--space-100); }
+.mech-step { min-width: 64px; text-align: right; }
+.mech-progress { height: 2px; background: var(--border); border-radius: 9999px; overflow: hidden; margin-bottom: var(--space-200); }
+.mech-progress-fill { width: 100%; height: 100%; background: var(--focus); transform-origin: 0 50%; transform: scaleX(0); }
 .replay { min-height: 44px; padding: 0 var(--space-200); background: transparent; color: var(--ink-muted); border: 1px solid var(--border); border-radius: 9999px; cursor: pointer; transition: color 300ms var(--ease), border-color 300ms var(--ease); }
 .replay:hover { color: var(--ink); border-color: var(--border-strong); }
 .replay[hidden] { display: none; }
@@ -544,28 +549,53 @@ button, input { font-family: inherit; }
   .flow3 .vconnector { display: block; }
 }
 
-/* Figure B: mechanism tabs and shared stage (card 16, gap 8, stage 8) */
+/* Figure B: sticky scroll runway, mechanism tabs and cross-fading stage (card 16, gap 8, stage 8) */
+.mech-runway.mech-scroll-active { position: relative; height: 420vh; min-height: 3100px; }
+.mech-runway.mech-scroll-active .mech-sticky { position: sticky; top: 84px; }
 .mech-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-300); align-items: start; }
 .mech-tabs { display: flex; flex-direction: column; gap: var(--space-75); }
 .mech-tabs[hidden] { display: none; }
-.mech-tab { display: flex; flex-direction: column; gap: var(--space-25); text-align: left; min-height: 44px; padding: var(--space-100) var(--space-200); background: var(--surface); color: var(--ink-muted); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: color 300ms var(--ease), border-color 300ms var(--ease), background-color 300ms var(--ease); }
+.mech-tab { display: flex; flex-direction: column; gap: var(--space-25); text-align: left; min-height: 44px; padding: var(--space-100) var(--space-200); background: var(--surface); color: var(--ink-muted); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: color 300ms var(--ease), border-color 300ms var(--ease), background-color 300ms var(--ease), transform 300ms var(--ease); }
 .mech-tab:hover { color: var(--ink); }
-.mech-tab[aria-selected="true"] { color: var(--ink); background: var(--surface-raised); border-color: rgba(149, 174, 135, 0.45); }
+.mech-tab[aria-selected="true"] { color: var(--ink); background: var(--surface-raised); border-color: rgba(149, 174, 135, 0.45); transform: translateX(4px); }
+.mech-stage { display: flex; flex-direction: column; gap: var(--space-300); min-width: 0; }
 .card.mech-panel { padding: var(--space-75); }
-.mech-panel[hidden] { display: none; }
 .scene-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: var(--space-200); }
-.scene { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.scene { display: block; width: 100%; max-height: 340px; height: auto; aspect-ratio: 3 / 2; margin: 0 auto; }
 .mech-copy { padding: var(--space-200) var(--space-200) var(--space-75); display: flex; flex-direction: column; gap: var(--space-75); }
 .mech-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-75); }
-.mech-tabs:not([hidden]) ~ .mech-panel { grid-column: 2; grid-row: 1; }
-.mech-tabs[hidden] ~ .mech-panel { grid-column: 1 / -1; }
+.mech-tabs:not([hidden]) ~ .mech-stage { grid-column: 2; grid-row: 1; display: grid; }
+.mech-tabs[hidden] ~ .mech-stage { grid-column: 1 / -1; }
+.mech-tabs:not([hidden]) ~ .mech-stage > .mech-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(10px) scale(0.99); visibility: hidden; pointer-events: none; transition: opacity 420ms var(--ease), transform 420ms var(--ease), visibility 0ms var(--ease) 420ms; }
+.mech-tabs:not([hidden]) ~ .mech-stage > .mech-panel.is-active { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; z-index: 1; transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 0ms var(--ease) 0ms; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes mech-progress-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    #mechanisms { timeline-scope: --mech-runway; }
+    .mech-runway.mech-scroll-active { view-timeline: --mech-runway block; }
+    .mech-runway.mech-scroll-active .mech-progress-fill {
+      animation: mech-progress-grow auto cubic-bezier(0, 0, 1, 1) both;
+      animation-timeline: --mech-runway;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@media (max-height: 640px) {
+  .mech-runway.mech-scroll-active { height: auto; min-height: 0; }
+  .mech-runway.mech-scroll-active .mech-sticky { position: static; }
+}
 @media (max-width: 900px) {
   .mech-grid { grid-template-columns: 1fr; }
   .mech-tabs:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mech-tab { align-items: center; justify-content: center; text-align: center; padding: var(--space-75); }
+  .mech-tab[aria-selected="true"] { transform: none; }
   .mech-tab-line { display: none; }
-  .mech-tabs:not([hidden]) ~ .mech-panel { grid-column: 1; grid-row: auto; }
+  .mech-tabs:not([hidden]) ~ .mech-stage { grid-column: 1; grid-row: auto; }
   .scene-wrap { padding: var(--space-100); }
+  .scene { max-height: 240px; }
 }
 
 /* Figure C: privacy boundary, desktop and mobile artwork */
@@ -607,7 +637,12 @@ button, input { font-family: inherit; }
   .reveal { opacity: 1; transform: none; transition: opacity 300ms var(--ease); }
   .tagline-word { opacity: 1; transition: none; }
   .mobile-menu a { transform: none; }
-  .nav-toggle-lines span, .faq-plus, .btn, .skip-link, .mobile-menu, .mobile-menu a { transition: none; }
+  .nav-toggle-lines span, .faq-plus, .btn, .skip-link, .mobile-menu, .mobile-menu a, .mech-tab, .mech-tabs:not([hidden]) ~ .mech-stage > .mech-panel, .mech-tabs:not([hidden]) ~ .mech-stage > .mech-panel.is-active { transition: none; }
+  .mech-tabs:not([hidden]) ~ .mech-stage > .mech-panel { transform: none; }
+  .mech-tab[aria-selected="true"] { transform: none; }
+  .mech-runway.mech-scroll-active { height: auto; min-height: 0; }
+  .mech-runway.mech-scroll-active .mech-sticky { position: static; }
+  .mech-progress-fill { animation: none; transform: scaleX(1); }
   .btn:active { transform: none; }
   * { scroll-behavior: auto; }
 }

@@ -83,7 +83,13 @@ const COPY = {
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const BUDGET = 4800;
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-  const visible = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 || b.height > 0; };
+  const visible = (el) => {
+    if (el.closest('[inert]')) return false;
+    const panel = el.closest('.mech-panel');
+    if (panel && panel.getAttribute('aria-hidden') === 'true') return false;
+    const b = el.getBoundingClientRect();
+    return b.width > 0 || b.height > 0;
+  };
 
   // ponytail: unbounded Map, fine for the dozen fixed paths on this page.
   const cache = new Map();
@@ -200,31 +206,98 @@ const COPY = {
     return replay;
   }
 
-  // Mechanism switcher: WAI ARIA tabs, automatic activation, roving tabindex.
+  // Mechanism switcher: WAI ARIA tabs, cross-fade stage, and smooth sticky scroll sync.
   function tabs(figure, onSelect) {
     const list = figure.querySelector('[role="tablist"]');
     if (!list) return;
     const all = [...list.querySelectorAll('[role="tab"]')];
-    const select = (tab, focus) => {
-      all.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
+    const panels = all.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const runway = figure.closest('[data-mech-runway]');
+    const sticky = runway?.querySelector('.mech-sticky');
+    const stepOut = figure.querySelector('[data-mech-step]');
+    const progressFill = figure.querySelector('[data-mech-progress]');
+    const cssScrollProgress = CSS.supports('animation-timeline', 'scroll()') && CSS.supports('animation-range', '0% 100%');
+    let currentIndex = -1;
+    let jumpTargetY = null;
+    let jumpUntil = 0;
+
+    const select = (tab, focus, shouldScroll) => {
+      const nextIndex = all.indexOf(tab);
+      if (nextIndex < 0) return;
+      if (nextIndex !== currentIndex) {
+        currentIndex = nextIndex;
+        all.forEach((t, i) => {
+          const on = i === nextIndex;
+          const panel = panels[i];
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          if (panel) {
+            panel.classList.toggle('is-active', on);
+            panel.inert = !on;
+            panel.setAttribute('aria-hidden', String(!on));
+          }
+        });
+        if (stepOut) stepOut.textContent = `0${nextIndex + 1} of 0${all.length}`;
+        if (progressFill && !runway?.classList.contains('mech-scroll-active') && !reducedQuery.matches) {
+          progressFill.style.transform = `scaleX(${(nextIndex + 1) / all.length})`;
+        }
+        const fr = figure.getBoundingClientRect();
+        if (shouldScroll || (fr.bottom > 0 && fr.top < window.innerHeight)) onSelect();
+      }
       if (focus) tab.focus();
-      onSelect();
+      if (shouldScroll && runway?.classList.contains('mech-scroll-active') && sticky) {
+        const stickyTop = parseFloat(getComputedStyle(sticky).top) || 84;
+        const travel = Math.max(1, runway.offsetHeight - sticky.offsetHeight);
+        const runwayDocTop = runway.getBoundingClientRect().top + window.scrollY;
+        const targetY = Math.round(runwayDocTop - stickyTop + ((nextIndex + 0.35) / all.length) * travel);
+        jumpTargetY = targetY;
+        jumpUntil = Date.now() + 750;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
     };
+
     list.hidden = false; // without JS the tablist stays hidden and all six panels stay stacked
-    select(all[0], false);
-    list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t, false); });
+    select(all[0], false, false);
+    list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t, false, true); });
     list.addEventListener('keydown', (e) => {
       const i = all.indexOf(document.activeElement);
       const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
       if (i < 0 || next === undefined) return;
       e.preventDefault();
-      select(all[(next + all.length) % all.length], true);
+      select(all[(next + all.length) % all.length], true, true);
     });
+
+    if (runway && sticky) {
+      let ticking = false;
+      const syncScroll = () => {
+        ticking = false;
+        const active = !reducedQuery.matches && window.innerHeight > 640;
+        runway.classList.toggle('mech-scroll-active', active);
+        if (!active) {
+          if (progressFill) progressFill.style.transform = reducedQuery.matches ? 'scaleX(1)' : `scaleX(${(currentIndex + 1) / all.length})`;
+          return;
+        }
+        const stickyTop = parseFloat(getComputedStyle(sticky).top) || 84;
+        const travel = Math.max(1, runway.offsetHeight - sticky.offsetHeight);
+        const progress = Math.max(0, Math.min(1, (stickyTop - runway.getBoundingClientRect().top) / travel));
+        if (progressFill) {
+          progressFill.style.transform = cssScrollProgress ? '' : `scaleX(${progress})`;
+        }
+        if (jumpTargetY !== null) {
+          if (Math.abs(window.scrollY - jumpTargetY) < 40 || Date.now() > jumpUntil) jumpTargetY = null;
+          else return;
+        }
+        const idx = Math.min(all.length - 1, Math.floor(progress * all.length));
+        if (idx !== currentIndex) select(all[idx], false, false);
+      };
+      const onScroll = () => {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(syncScroll); }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      reducedQuery.addEventListener('change', syncScroll);
+      syncScroll();
+    }
   }
 
   if ('animate' in Element.prototype && 'IntersectionObserver' in window && 'ResizeObserver' in window) {
